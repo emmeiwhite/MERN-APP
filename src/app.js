@@ -11,13 +11,22 @@ const upload = multer({ storage: multer.memoryStorage() })
 
 // 1. POST /posts (Create post)
 app.post('/posts', upload.single('image'), async (req, res) => {
+  // Very basic validation
+  if (!req.file) {
+    return res.status(400).json({ message: 'Image is required' })
+  }
+
+  if (!req.file.mimetype.startsWith('image')) {
+    return res.status(400).json({ message: 'Only images allowed' })
+  }
+
   const result = await uploadFile(req.file.buffer)
 
   // Now, we will save our post in the database, So Model comes to mind
 
   const post = await Post.create({
     image: result.url,
-    caption: req.body.caption
+    caption: req.body.caption || ''
   })
 
   res.status(201).json({
@@ -36,7 +45,7 @@ app.get('/posts', async (req, res) => {
       posts
     })
   } catch (error) {
-    res.status(400).json({
+    res.status(500).json({
       message: 'error fetching posts'
     })
   }
