@@ -78,3 +78,9 @@ required: [true, 'Image URL is required']
 ## 🧠 Mental model (lock this 🔐)
 
 Model = “interface to interact with DB collection”
+
+## PHASE 2
+
+⚙️ Step 1: Install Multer
+
+`npm i multer`
