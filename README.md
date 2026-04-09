@@ -84,3 +84,11 @@ Model = “interface to interact with DB collection”
 ⚙️ Step 1: Install Multer
 
 `npm i multer`
+
+User uploads file (multi-part form data - image in our case to the server) ---> multer handles it on the server and we are ready to upload the image to the Imagekit(CDN) and receive our url, which we'll save in the database.
+
+`User → Server(multer) → ImageKit (CDN) → URL → DB`
+
+### Here we proceed
+
+`npm install @imagekit/nodejs`
