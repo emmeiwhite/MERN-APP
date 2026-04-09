@@ -2,6 +2,8 @@ import express from 'express'
 import multer from 'multer'
 import { uploadFile } from './services/storage.service.js'
 
+import { Post } from './models/post.model.js'
+
 const app = express()
 app.use(express.json())
 
@@ -10,7 +12,18 @@ const upload = multer({ storage: multer.memoryStorage() })
 // 1. POST /posts (Create post)
 app.post('/posts', upload.single('image'), async (req, res) => {
   const result = await uploadFile(req.file.buffer)
-  console.log(result)
+
+  // Now, we will save our post in the database, So Model comes to mind
+
+  const post = await Post.create({
+    image: result.url,
+    caption: req.body.caption
+  })
+
+  res.status(201).json({
+    message: 'Post created successfully',
+    post
+  })
 })
 
 export default app
