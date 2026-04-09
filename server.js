@@ -4,15 +4,18 @@ import { connectDB } from './src/config/db.js'
 
 dotenv.config()
 
-// connect to DB first
-connectDB()
-
 const PORT = process.env.PORT || 3000
-app.listen(PORT, (req, res) => {
-  console.log(`Server is listening on PORT: ${PORT}`)
-})
 
-/*
-Load ENV → Connect DB → Start Server
-If DB fails → server shouldn’t run
-*/
+// We must wait for DB before starting server
+const startServer = async () => {
+  try {
+    await connectDB() // wait here
+    app.listen(PORT, (req, res) => {
+      console.log(`Server is listening on PORT: ${PORT}`)
+    })
+  } catch (error) {
+    console.error('Failed to start server:', error.message)
+  }
+}
+
+startServer()
