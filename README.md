@@ -44,3 +44,37 @@ controllers → logic
 models → DB structure
 config → external services (DB, ImageKit)
 ```
+
+### Improvements
+
+```
+// 2. Model
+export const Post = mongoose.model('Post', postSchema)
+```
+
+✅ Proper naming
+
+'Post' → Mongoose auto creates posts collection
+
+✅ Validation message
+
+```
+required: [true, 'Image URL is required']
+```
+
+👉 Better error responses
+
+✅ timestamps
+
+👉 Auto adds:
+
+- createdAt
+- updatedAt
+
+✅ maxlength
+
+👉 Prevents huge captions
+
+## 🧠 Mental model (lock this 🔐)
+
+Model = “interface to interact with DB collection”

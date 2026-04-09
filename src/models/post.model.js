@@ -1,16 +1,21 @@
-import mongoose, { mongo } from 'mongoose'
+import mongoose from 'mongoose'
 
 // 1. Create Schema
-const postSchema = new mongoose.Schema({
-  image: {
-    type: String,
-    required: true,
-    trim: true
+const postSchema = new mongoose.Schema(
+  {
+    image: {
+      type: String,
+      required: [true, 'Image url is required'],
+      trim: true
+    },
+    caption: {
+      type: String,
+      maxlength: 200,
+      trim: true
+    }
   },
-  caption: {
-    type: String
-  }
-})
+  { timestamps: true }
+)
 
 // 2. Create Model from Schema
-const postModel = mongoose.model('post', postSchema)
+export const Post = mongoose.model('Post', postSchema)
