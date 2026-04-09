@@ -14,3 +14,33 @@ Small Small applications with a perfect mental model and data design sets the fo
 - connect to DB
 
 `npm i dotenv` : To work with the secrets
+
+# BE Final Structure
+
+```
+post-app-backend/
+│
+├── server.js // entry point
+├── .env
+├── package.json
+│
+└── src/
+    ├── app.js // express app config
+    ├── controllers/ // business logic
+    ├── routes/ // route definitions
+    ├── models/ // mongoose schemas
+    ├── config/ // DB, ImageKit config
+    ├── middleware/ // custom middleware
+    └── utils/ // helpers
+```
+
+#### 🧠 Mental model (VERY IMPORTANT 🔐)
+
+```
+server.js → starts server
+app.js → configures express
+routes → define endpoints
+controllers → logic
+models → DB structure
+config → external services (DB, ImageKit)
+```
