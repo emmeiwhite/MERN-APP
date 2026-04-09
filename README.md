@@ -5,3 +5,12 @@ Small Small applications with a perfect mental model and data design sets the fo
 ## Initialize project
 
 `npm init -y`
+
+## Install required packages
+
+`npm i express mongoose`
+
+- create express server
+- connect to DB
+
+`npm i dotenv` : To work with the secrets
