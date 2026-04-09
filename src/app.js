@@ -26,4 +26,19 @@ app.post('/posts', upload.single('image'), async (req, res) => {
   })
 })
 
+// 2. GET /posts
+app.get('/posts', async (req, res) => {
+  try {
+    const posts = await Post.find().sort({ createdAt: -1 })
+
+    res.status(200).json({
+      message: 'posts fetched successfully',
+      posts
+    })
+  } catch (error) {
+    res.status(400).json({
+      message: 'error fetching posts'
+    })
+  }
+})
 export default app
