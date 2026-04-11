@@ -1,8 +1,20 @@
+import { BrowserRouter, Routes, Route } from 'react-router'
+
 function App() {
   return (
-    <>
-      <h1>The Reality of Life</h1>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/"
+          element={<h1>Home Page</h1>}
+        />
+
+        <Route
+          path="/create-post"
+          element={<h1>Create Post Page</h1>}
+        />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
