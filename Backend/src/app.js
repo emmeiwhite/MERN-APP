@@ -10,7 +10,7 @@ app.use(express.json())
 const upload = multer({ storage: multer.memoryStorage() })
 
 // 1. POST /posts (Create post)
-app.post('/posts', upload.single('image'), async (req, res) => {
+app.post('/api/posts', upload.single('image'), async (req, res) => {
   // Very basic validation
   if (!req.file) {
     return res.status(400).json({ message: 'Image is required' })
@@ -36,7 +36,7 @@ app.post('/posts', upload.single('image'), async (req, res) => {
 })
 
 // 2. GET /posts
-app.get('/posts', async (req, res) => {
+app.get('/api/posts', async (req, res) => {
   try {
     const posts = await Post.find().sort({ createdAt: -1 })
 

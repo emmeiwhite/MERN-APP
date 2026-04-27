@@ -1,5 +1,4 @@
 // 1. Create Schema
-
 import mongoose from 'mongoose'
 
 const todoSchema = new mongoose.Schema(
