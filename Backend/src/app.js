@@ -14,9 +14,6 @@ app.use('/api', todoRouter)
 
 const upload = multer({ storage: multer.memoryStorage() })
 
-// GLOBAL ERROR HANDLER
-app.use(errorHandler)
-
 // 1. POST /posts (Create post)
 app.post('/api/posts', upload.single('image'), async (req, res) => {
   // Very basic validation
@@ -58,4 +55,7 @@ app.get('/api/posts', async (req, res) => {
     })
   }
 })
+
+// GLOBAL ERROR HANDLER
+app.use(errorHandler)
 export default app

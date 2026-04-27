@@ -138,3 +138,20 @@ Before coding backend, define endpoints:
 2. POST /api/todos Create RESROUCE (How data is created in the systems - one type of data comes from the users)
 3. PATCH /api/todos/:id (Dynamic Route) Edit a resource (Obviously one scenario is from a User's allowed space — Dashboard)
 4. DELETE /api/todos/:id (Dynamic Route) Delete a resource (Only the owner of the resource could delete it — For now we are keeping it pulic & we'll change this with Authentication)
+
+## GLOBAL ERROR HANDLER:
+
+🔥 Now Errors Flow Like This:
+
+```
+
+Controller throws error
+        ↓
+asyncHandler catches
+        ↓
+next(error)
+        ↓
+Global Error Middleware
+        ↓
+Response sent
+```
