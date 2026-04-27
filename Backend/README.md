@@ -1,4 +1,18 @@
-# Post Image with caption - MERN Application
+# BEFORE WRITING A SINGLE LINE OF CODE:
+
+Before we even write a single line of code, we must have clarity about:
+
+1. The Problem
+2. The Product Scope (MVP)
+3. Core Data Entities (Data First Thinking) `*`
+4. Relationships
+5. User Flows
+6. Data Flows (very important)
+7. Then we define Industry standard folder architecture (FE + BE )
+
+`*`: Regarding Data Entities :— If you cannot draw your data model, you are not ready to code.
+
+## Post Image with caption - MERN Application
 
 Small Small applications with a perfect mental model and data design sets the foundations for more complex apps. To reach there, we got to practice these small applications to solidy our knowledge.
 
@@ -92,3 +106,19 @@ User uploads file (multi-part form data - image in our case to the server) ---> 
 ### Here we proceed
 
 `npm install @imagekit/nodejs`
+
+# ADDING ONE MORE ENTITY : Todo
+
+So current Entities are Todo & Post.
+
+Later (With Auth), todos & posts will belong to users and we'll show these in the Dashboard.
+(And master some Promise functions practically)
+
+**Todo Data Modelling:**
+
+```js
+_id:'',
+ title: '',
+ completed: '',
+ createdAt:''
+```
