@@ -6,7 +6,7 @@ const todoRouter = express.Router()
 
 // REST API CONTRACTS
 
-/**1. Create Todo */
+/** 1. Create Todo */
 todoRouter.post('/todos', async (req, res) => {
   // 1. Basic Validation
   const { title } = req.body
@@ -28,7 +28,7 @@ todoRouter.post('/todos', async (req, res) => {
   })
 })
 
-/**2. GET all Todos */
+/** 2. GET all Todos */
 todoRouter.get('/todos', async (req, res) => {
   try {
     const todos = await Todo.find({})
@@ -42,6 +42,31 @@ todoRouter.get('/todos', async (req, res) => {
       error
     })
   }
+})
+
+/** 3. PUT/PATCH : Update/Edit Resource (Todo) */
+todoRouter.patch('/todos/:id', async (req, res) => {
+  const { id } = req.params
+  const { title, completed } = req.body
+
+  if (!title && completed === undefined) {
+    return res.status(400).json({
+      message: 'nothing to update!'
+    })
+  }
+
+  const updatedTodo = await Todo.findByIdAndUpdate(id, { title, completed }, { new: true })
+
+  if (!updatedTodo) {
+    return res.status(404).json({
+      message: 'Todo not found'
+    })
+  }
+
+  res.status(200).json({
+    message: 'Todo updated',
+    todo: updatedTodo
+  })
 })
 
 export default todoRouter
