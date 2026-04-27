@@ -69,4 +69,20 @@ todoRouter.patch('/todos/:id', async (req, res) => {
   })
 })
 
+/** 34. DELETE  delete a Resource (Todo) */
+todoRouter.delete('/todos/:id', async (req, res) => {
+  const { id } = req.params
+
+  const deletedTodo = await Todo.findByIdAndDelete(id)
+
+  if (!deletedTodo) {
+    return res.status(404).json({
+      message: 'Todo not found'
+    })
+  }
+
+  res.status(200).json({
+    message: 'Todo deleted successfully'
+  })
+})
 export default todoRouter
