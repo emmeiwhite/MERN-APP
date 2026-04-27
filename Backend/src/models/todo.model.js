@@ -17,4 +17,4 @@ const todoSchema = new mongoose.Schema(
 )
 
 // 2. Create Model
-export const Todo = mongoose.Model('Todo', todoSchema)
+export const Todo = mongoose.model('Todo', todoSchema)
