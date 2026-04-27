@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
+import Dashboard from './pages/Dashboard'
 
 function App() {
   return (
@@ -6,7 +7,7 @@ function App() {
       <Routes>
         <Route
           path="/"
-          element={<h1>Home Page</h1>}
+          element={<Dashboard />}
         />
 
         <Route
