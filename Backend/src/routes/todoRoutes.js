@@ -30,18 +30,11 @@ todoRouter.post('/todos', async (req, res) => {
 
 /** 2. GET all Todos */
 todoRouter.get('/todos', async (req, res) => {
-  try {
-    const todos = await Todo.find({})
-    res.status(200).json({
-      message: 'success',
-      todos
-    })
-  } catch (error) {
-    res.status(500).json({
-      message: 'Server Error',
-      error
-    })
-  }
+  const todos = await Todo.find({})
+  res.status(200).json({
+    message: 'success',
+    todos
+  })
 })
 
 /** 3. PUT/PATCH : Update/Edit Resource (Todo) */
@@ -69,7 +62,7 @@ todoRouter.patch('/todos/:id', async (req, res) => {
   })
 })
 
-/** 34. DELETE  delete a Resource (Todo) */
+/** 4. DELETE  delete a Resource (Todo) */
 todoRouter.delete('/todos/:id', async (req, res) => {
   const { id } = req.params
 

@@ -5,6 +5,7 @@ import { uploadFile } from './services/storage.service.js'
 import { Post } from './models/post.model.js'
 
 import todoRouter from './routes/todoRoutes.js'
+import { errorHandler } from './middleware/errorMiddleware.js'
 
 const app = express()
 app.use(express.json())
@@ -12,6 +13,9 @@ app.use(express.json())
 app.use('/api', todoRouter)
 
 const upload = multer({ storage: multer.memoryStorage() })
+
+// GLOBAL ERROR HANDLER
+app.use(errorHandler)
 
 // 1. POST /posts (Create post)
 app.post('/api/posts', upload.single('image'), async (req, res) => {
